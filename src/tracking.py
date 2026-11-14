@@ -61,7 +61,7 @@ def iniciar_experimento(rutas, nombre_experimento, nombre_run, config,
         json.dump(config, f, indent=2)
 
     # 2) MLflow apuntando a SQLite
-    mlflow.set_tracking_uri(f"sqlite:///{rutas['db_local']}")
+    mlflow.set_tracking_uri("sqlite:///" + Path(rutas["db_local"]).as_posix())
     if mlflow.get_experiment_by_name(nombre_experimento) is None:
         mlflow.create_experiment(
             nombre_experimento,
