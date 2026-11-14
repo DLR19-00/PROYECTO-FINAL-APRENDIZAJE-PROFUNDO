@@ -1,0 +1,12 @@
+# NOTA: en Google Colab TensorFlow ya viene instalado: NO lo reinstales.
+# En VS Code (local) instala primero: pip install tensorflow
+# Cuando todo funcione, congela versiones con:  pip freeze > requirements-freeze.txt
+mlflow
+wandb
+pyarrow
+pandas
+numpy
+scikit-learn
+matplotlib
+transformers
+datasets

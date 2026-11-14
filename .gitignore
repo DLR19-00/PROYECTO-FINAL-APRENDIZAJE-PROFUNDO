@@ -1,0 +1,14 @@
+# Datos y resultados pesados: viven en Google Drive, NO en GitHub
+data/*
+runs/*
+!data/.gitkeep
+!runs/.gitkeep
+*.h5
+*.keras
+*.db
+mlruns/
+wandb/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
