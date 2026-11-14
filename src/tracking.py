@@ -52,6 +52,10 @@ def iniciar_experimento(rutas, nombre_experimento, nombre_run, config,
                         usar_wandb=False, wandb_proyecto="proyecto-sentimiento",
                         paciencia=3):
     """Crea el experimento y devuelve (carpeta_del_run, lista_de_callbacks)."""
+    # Si quedó un experimento abierto (celda repetida o error previo), se cierra
+    if mlflow.active_run() is not None:
+        mlflow.end_run(status="KILLED")
+
     fecha = datetime.datetime.now().strftime("%Y%m%d_%H%M")
     carpeta = os.path.join(rutas["runs"], f"{nombre_run}_{fecha}")
     os.makedirs(carpeta, exist_ok=True)
