@@ -171,6 +171,41 @@ def crear_dataset(ruta_parquet: str, batch_size: int = 64, shuffle: bool = False
     return ds.prefetch(tf.data.AUTOTUNE)
 
 
+# ------------------------------------------- 3b. tf.data TOKENIZADO (BETO)
+def crear_dataset_tokenizado(ruta_parquet: str, tokenizer, batch_size: int = 32,
+                             max_len: int = 128, shuffle: bool = False,
+                             seed: int = 42, buffer_shuffle: int = 10_000,
+                             filas_por_lote: int = 2048) -> tf.data.Dataset:
+    """Igual que crear_dataset, pero tokeniza con el tokenizador de BETO.
+    Cada trozo del Parquet se tokeniza en bloque (rápido) y se entrega por filas.
+    Entrega ({'input_ids', 'attention_mask'}, clase), todo de longitud fija max_len
+    (se corta lo que sobra y se rellena lo que falta)."""
+    def gen():
+        archivo = pq.ParquetFile(ruta_parquet)
+        for lote in archivo.iter_batches(batch_size=filas_por_lote,
+                                         columns=["texto", "clase"]):
+            textos = lote.column("texto").to_pylist()
+            clases = np.asarray(lote.column("clase").to_pylist(), dtype=np.int32)
+            enc = tokenizer(textos, max_length=max_len, truncation=True,
+                            padding="max_length", return_attention_mask=True,
+                            return_token_type_ids=False, return_tensors="np")
+            ids = enc["input_ids"].astype(np.int32)
+            mascara = enc["attention_mask"].astype(np.int32)
+            for i in range(len(textos)):
+                yield {"input_ids": ids[i], "attention_mask": mascara[i]}, clases[i]
+
+    firma = ({"input_ids": tf.TensorSpec(shape=(max_len,), dtype=tf.int32),
+              "attention_mask": tf.TensorSpec(shape=(max_len,), dtype=tf.int32)},
+             tf.TensorSpec(shape=(), dtype=tf.int32))
+    ds = tf.data.Dataset.from_generator(gen, output_signature=firma)
+    if shuffle:
+        ds = ds.shuffle(buffer_shuffle, seed=seed, reshuffle_each_iteration=True)
+    ds = ds.batch(batch_size)
+    filas = pq.ParquetFile(ruta_parquet).metadata.num_rows
+    ds = ds.apply(tf.data.experimental.assert_cardinality(-(-filas // batch_size)))
+    return ds.prefetch(tf.data.AUTOTUNE)
+
+
 # ------------------------------------------------------- 4. PESOS DE CLASE
 def pesos_de_clase(ruta_parquet: str) -> dict:
     """w_c = N / (K * n_c): las clases con menos ejemplos pesan más en la pérdida."""
