@@ -6,6 +6,7 @@ runs/*
 *.h5
 *.keras
 *.db
+mlflow/
 mlruns/
 wandb/
 __pycache__/
