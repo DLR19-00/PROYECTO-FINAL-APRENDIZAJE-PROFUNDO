@@ -1,7 +1,7 @@
 """Modelos del proyecto.
  - build_beto_classifier(): BETO (TFBertModel) + cabeza propia Dropout/BatchNorm  -> Bloque 3 (Kevin)
  - set_encoder_trainable(): congelar / descongelar últimas N capas               -> Bloques 3 y 4
- - build_baseline_mlp()   : pendiente                                              -> Bloque 2 (Alondra)
+ - build_baseline_mlp()   : MLP denso (Embedding + promedio enmascarado)             -> Bloque 2 (Alondra)
 """
 import os
 os.environ.setdefault("TF_USE_LEGACY_KERAS", "1")   # antes de importar TF
@@ -92,3 +92,34 @@ def load_head_weights(model, path) -> None:
         layer = model.get_layer(name)
         n = len(layer.get_weights())
         layer.set_weights([data[f"{name}__{i}"] for i in range(n)])
+
+
+# ----------------------------------------------------------------------------- BASELINE (Bloque 2)
+def build_baseline_mlp(vocab_size: int = 31002, embed_dim: int = 128,
+                       hidden1: int = 256, hidden2: int = 128):
+    """MLP denso: Embedding entrenable -> promedio enmascarado -> Dense ReLU x2 -> softmax.
+    vocab_size=31002 es el tamaño real del tokenizador de BETO (verificado en el notebook 00)."""
+    input_ids = tf.keras.Input(shape=(config.MAX_LENGTH,), dtype=tf.int32, name="input_ids")
+    attention_mask = tf.keras.Input(shape=(config.MAX_LENGTH,), dtype=tf.int32, name="attention_mask")
+
+    emb = tf.keras.layers.Embedding(vocab_size, embed_dim, name="embedding")(input_ids)   # (B,128,embed_dim)
+
+    def _masked_mean(args):
+        e, m = args
+        m = tf.cast(m, e.dtype)[:, :, None]                                  # (B,128,1): 1 real, 0 relleno
+        return tf.reduce_sum(e * m, axis=1) / tf.maximum(tf.reduce_sum(m, axis=1), 1.0)
+
+    pooled = tf.keras.layers.Lambda(_masked_mean, name="masked_mean")([emb, attention_mask])
+
+    x = tf.keras.layers.Dense(hidden1, activation="relu", kernel_initializer="he_normal",
+                              name="mlp_dense_1")(pooled)
+    x = tf.keras.layers.Dropout(config.DROPOUT_RATE, name="mlp_dropout")(x)
+    x = tf.keras.layers.Dense(hidden2, activation="relu", kernel_initializer="he_normal",
+                              name="mlp_dense_2")(x)
+    outputs = tf.keras.layers.Dense(config.NUM_CLASSES, activation="softmax", name="mlp_out")(x)
+    return tf.keras.Model(inputs=[input_ids, attention_mask], outputs=outputs, name="baseline_mlp")
+
+
+def compile_baseline(model, lr: float = 1e-3):
+    model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
+                  loss="sparse_categorical_crossentropy", metrics=["accuracy"])
