@@ -1,0 +1,14 @@
+# Pesos, datos y cachés NO van a GitHub (límite 100 MB por archivo): viven en Google Drive
+*.h5
+*.weights.h5
+*.ckpt*
+*.npz
+*.npy
+*.keras
+checkpoints/
+data/
+drive_local/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
