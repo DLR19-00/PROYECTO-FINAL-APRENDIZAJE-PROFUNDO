@@ -1,0 +1,9 @@
+# ASUMO estas versiones (Colab trae TF 2.x con Keras 3). Se validan en notebooks/00_setup_entorno.ipynb.
+# tf-keras + TF_USE_LEGACY_KERAS=1 => transformers sigue usando Keras 2.
+tf-keras
+transformers==4.44.2
+datasets>=2.19,<4
+scikit-learn
+pandas
+numpy
+matplotlib
