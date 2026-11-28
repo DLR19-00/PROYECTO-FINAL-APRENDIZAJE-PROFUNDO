@@ -1,0 +1,57 @@
+{
+  "dataset_usado": "mteb/amazon_reviews_multi:es",
+  "max_length": 128,
+  "seed": 42,
+  "tokenizer_vocab_size": 31002,
+  "pad_token_id": 1,
+  "train": {
+    "n": 30000,
+    "por_clase": {
+      "negativo": 12000,
+      "neutral": 6000,
+      "positivo": 12000
+    },
+    "por_estrella": {
+      "1": 6000,
+      "2": 6000,
+      "3": 6000,
+      "4": 6000,
+      "5": 6000
+    }
+  },
+  "val": {
+    "n": 5000,
+    "por_clase": {
+      "negativo": 2000,
+      "neutral": 1000,
+      "positivo": 2000
+    },
+    "por_estrella": {
+      "1": 1000,
+      "2": 1000,
+      "3": 1000,
+      "4": 1000,
+      "5": 1000
+    }
+  },
+  "test": {
+    "n": 5000,
+    "por_clase": {
+      "negativo": 2000,
+      "neutral": 1000,
+      "positivo": 2000
+    },
+    "por_estrella": {
+      "1": 1000,
+      "2": 1000,
+      "3": 1000,
+      "4": 1000,
+      "5": 1000
+    }
+  },
+  "class_weights": {
+    "0": 0.8333333333333334,
+    "1": 1.6666666666666667,
+    "2": 0.8333333333333334
+  }
+}
