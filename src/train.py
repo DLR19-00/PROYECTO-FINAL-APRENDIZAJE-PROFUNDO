@@ -1,5 +1,4 @@
-"""Utilidades de entrenamiento COMPARTIDAS (Bloques 2, 3, 4): callbacks que persisten todo en Drive.
-NO probado aún con BETO: el formato de guardado de pesos (.weights.h5) se valida en el día 1."""
+"""Utilidades de entrenamiento COMPARTIDAS (Bloques 2, 3, 4)"""
 from src import config
 
 
