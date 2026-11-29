@@ -1,0 +1,95 @@
+{
+  "baseline": {
+    "accuracy": 0.7236,
+    "f1_macro": 0.6852329826323164,
+    "roc_auc_ovr_macro": 0.8769791527777778,
+    "precision_negativo": 0.8397075365579303,
+    "recall_negativo": 0.7465,
+    "f1_negativo": 0.7903652726310217,
+    "precision_neutral": 0.4092009685230024,
+    "recall_neutral": 0.507,
+    "f1_neutral": 0.452880750334971,
+    "precision_positivo": 0.815935451336359,
+    "recall_positivo": 0.809,
+    "f1_positivo": 0.8124529249309564,
+    "confusion_matrix": [
+      [
+        1493,
+        404,
+        103
+      ],
+      [
+        231,
+        507,
+        262
+      ],
+      [
+        54,
+        328,
+        1618
+      ]
+    ]
+  },
+  "fe": {
+    "accuracy": 0.7152,
+    "f1_macro": 0.6789624012724893,
+    "roc_auc_ovr_macro": 0.8667050277777778,
+    "precision_negativo": 0.804930332261522,
+    "recall_negativo": 0.751,
+    "f1_negativo": 0.7770305225038799,
+    "precision_neutral": 0.39689922480620154,
+    "recall_neutral": 0.512,
+    "f1_neutral": 0.44716157205240176,
+    "precision_positivo": 0.8470715835140998,
+    "recall_positivo": 0.781,
+    "f1_positivo": 0.8126951092611863,
+    "confusion_matrix": [
+      [
+        1502,
+        438,
+        60
+      ],
+      [
+        266,
+        512,
+        222
+      ],
+      [
+        98,
+        340,
+        1562
+      ]
+    ]
+  },
+  "ft": {
+    "accuracy": 0.7658,
+    "f1_macro": 0.7373164149180415,
+    "roc_auc_ovr_macro": 0.9040409305555555,
+    "precision_negativo": 0.8794694348327566,
+    "recall_negativo": 0.7625,
+    "f1_negativo": 0.8168184252811997,
+    "precision_neutral": 0.4612625538020086,
+    "recall_neutral": 0.643,
+    "f1_neutral": 0.5371762740183793,
+    "precision_positivo": 0.8872863247863247,
+    "recall_positivo": 0.8305,
+    "f1_positivo": 0.8579545454545454,
+    "confusion_matrix": [
+      [
+        1525,
+        448,
+        27
+      ],
+      [
+        173,
+        643,
+        184
+      ],
+      [
+        36,
+        303,
+        1661
+      ]
+    ]
+  }
+}

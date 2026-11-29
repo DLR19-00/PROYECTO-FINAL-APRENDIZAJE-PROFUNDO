@@ -1,0 +1,4 @@
+modelo,costo_error_por_reseña_mxn,costo_errores_mes_mxn,costo_leer_todo_mes_mxn
+Baseline MLP,9.6572,965720.0,44444.444444444445
+BETO · Feature Extraction,8.8736,887360.0,44444.444444444445
+BETO · Fine-Tuning,7.9188,791880.0,44444.444444444445

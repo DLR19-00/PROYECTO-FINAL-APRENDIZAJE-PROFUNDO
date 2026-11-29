@@ -1,0 +1,27 @@
+{
+  "PARAMS": {
+    "N_mes": 100000,
+    "seg_lectura": 20,
+    "costo_hora_mxn": 80,
+    "valor_queja_mxn": 150,
+    "capacidad": 0.2
+  },
+  "COST": [
+    [
+      0,
+      75,
+      150
+    ],
+    [
+      2,
+      0,
+      5
+    ],
+    [
+      2,
+      2,
+      0
+    ]
+  ],
+  "costo_lectura_por_reseña_mxn": 0.4444444444444445
+}

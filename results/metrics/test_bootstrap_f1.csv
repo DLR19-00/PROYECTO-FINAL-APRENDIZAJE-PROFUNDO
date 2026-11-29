@@ -1,0 +1,4 @@
+comparación (A − B),dif. F1 macro,IC95 inf,IC95 sup,diferencia real
+BETO · Fine-Tuning − Baseline MLP,0.0521,0.0392,0.0641,True
+BETO · Fine-Tuning − BETO · Feature Extraction,0.0584,0.046,0.0705,True
+Baseline MLP − BETO · Feature Extraction,0.0062,-0.0083,0.0198,False
