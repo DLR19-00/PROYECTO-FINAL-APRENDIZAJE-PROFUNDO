@@ -1,4 +1,4 @@
-"""BLOQUE 1 (Axel): datos + pipeline tf.data.
+"""BLOQUE 1: datos + pipeline tf.data.
 Contrato con los demás bloques:  from src.data import make_datasets
     train_ds, val_ds, test_ds, class_weights, meta = make_datasets()
     - cada batch: ({"input_ids": (B,128) int32, "attention_mask": (B,128) int32}, labels (B,) int32)
