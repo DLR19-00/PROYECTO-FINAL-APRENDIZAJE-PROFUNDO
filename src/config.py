@@ -16,7 +16,7 @@ MAX_LENGTH = 128
 BATCH_SIZE = 32
 
 # ---------------- Dataset ----------------
-# (nombre HF, config). Se prueban en orden hasta que uno cargue.
+# Se prueban en orden hasta que uno cargue.
 DATASET_CANDIDATES = [
     ("finiteautomata/amazon_reviews_multi", "es"),
     ("mteb/amazon_reviews_multi", "es"),
