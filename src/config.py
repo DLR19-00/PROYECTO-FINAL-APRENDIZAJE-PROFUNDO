@@ -42,8 +42,8 @@ EARLY_STOPPING_PATIENCE = 2
 IN_COLAB = "google.colab" in sys.modules
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-# Cada integrante debe tener la carpeta compartida de Diana como ACCESO DIRECTO en "Mi unidad"
-# con el nombre proyecto_final, para que la ruta sea idéntica para todos.
+# Tener la carpeta compartida como ACCESO DIRECTO en "Mi unidad"
+# con el nombre proyecto_final.
 _default_root = (Path("/content/drive/MyDrive/proyecto_final")
                  if IN_COLAB else REPO_ROOT / "drive_local")
 DRIVE_ROOT = Path(os.environ.get("PROJECT_DRIVE_ROOT", _default_root))
