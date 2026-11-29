@@ -1,9 +1,4 @@
-"""BLOQUE 1: datos + pipeline tf.data.
-Contrato con los demás bloques:  from src.data import make_datasets
-    train_ds, val_ds, test_ds, class_weights, meta = make_datasets()
-    - cada batch: ({"input_ids": (B,128) int32, "attention_mask": (B,128) int32}, labels (B,) int32)
-    - class_weights: dict {0: w0, 1: w1, 2: w2} listo para model.fit(class_weight=...)
-"""
+"""BLOQUE 1: datos + pipeline tf.data."""
 import numpy as np
 import pandas as pd
 
