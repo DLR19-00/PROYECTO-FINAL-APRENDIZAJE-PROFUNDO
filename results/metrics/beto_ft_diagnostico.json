@@ -1,0 +1,9 @@
+{
+  "train_loss_inferencia": 0.4148319363594055,
+  "train_acc_inferencia": 0.8286226391792297,
+  "val_loss": 0.5758477449417114,
+  "val_acc": 0.7494000196456909,
+  "brecha_acc": 0.07922261953353882,
+  "brecha_loss": 0.1610158085823059,
+  "diagnostico": "sobreajuste (varianza alta)"
+}
