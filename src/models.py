@@ -1,6 +1,7 @@
 """Modelos del proyecto.
  - build_beto_classifier(): BETO (TFBertModel) + cabeza propia Dropout/BatchNorm  -> Bloque 3 (Kevin)
  - set_encoder_trainable(): congelar / descongelar últimas N capas               -> Bloques 3 y 4
+ - compile_fine_tuning()  : AdamW (LR 2e-5, weight_decay 0.01)                       -> Bloque 4 (Luis)
  - build_baseline_mlp()   : MLP denso (Embedding + promedio enmascarado)             -> Bloque 2 (Alondra)
 """
 import os
@@ -123,3 +124,14 @@ def build_baseline_mlp(vocab_size: int = 31002, embed_dim: int = 128,
 def compile_baseline(model, lr: float = 1e-3):
     model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+
+
+# ----------------------------------------------------------------------------- FINE-TUNING (Bloque 4)
+def compile_fine_tuning(model, lr: float = config.LR_FINE_TUNING, weight_decay: float = config.WEIGHT_DECAY):
+    """AdamW con LR pequeño. Llamar DESPUÉS de set_encoder_trainable (recompilar es obligatorio).
+    El weight decay NO se aplica a sesgos ni a LayerNorm/BatchNorm (como en el AdamW original de BERT):
+    encogerlos no regulariza, solo distorsiona la normalización."""
+    opt = tf.keras.optimizers.AdamW(learning_rate=lr, weight_decay=weight_decay)
+    if hasattr(opt, "exclude_from_weight_decay"):
+        opt.exclude_from_weight_decay(var_names=["bias", "LayerNorm", "head_bn"])
+    model.compile(optimizer=opt, loss="sparse_categorical_crossentropy", metrics=["accuracy"])
