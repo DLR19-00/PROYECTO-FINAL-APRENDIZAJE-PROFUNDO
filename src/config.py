@@ -25,7 +25,7 @@ DATASET_CANDIDATES = [
 CLASS_NAMES = ["negativo", "neutral", "positivo"]
 NUM_CLASSES = 3
 STARS_TO_CLASS = {1: 0, 2: 0, 3: 1, 4: 2, 5: 2}
-# ASUMO: 6 000 por estrella -> 30 000 en train (con 200 000 no cabe el fine-tuning en Colab gratis).
+# ASUMO: 6 000 por estrella -> 30 000 en train.
 N_TRAIN_PER_STAR = 6000
 # val/test: 1 000 por estrella -> 5 000 por split (se recorta si el oficial trae más).
 N_EVAL_PER_STAR = 1000
