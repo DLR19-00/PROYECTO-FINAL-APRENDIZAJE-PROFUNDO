@@ -1,5 +1,4 @@
-"""BLOQUE 5 (Diana): métricas, intervalos de confianza y análisis de impacto.
-Todo opera sobre arrays de NumPy (no requiere GPU ni TensorFlow)."""
+"""BLOQUE 5: métricas, intervalos de confianza y análisis de impacto."""
 import numpy as np
 
 from src import config
