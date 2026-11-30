@@ -9,7 +9,6 @@ LABEL_CANDIDATES = ["stars", "label", "rating"]
 
 
 def load_raw_dataset():
-    """Prueba cada dataset de config.DATASET_CANDIDATES. Devuelve (DatasetDict, nombre_usado)."""
     from datasets import load_dataset
     errors = []
     for name, cfg in config.DATASET_CANDIDATES:
@@ -34,7 +33,6 @@ def _pick(columns, candidates, what):
 
 
 def to_dataframe(split) -> pd.DataFrame:
-    """Normaliza un split de HF a DataFrame con columnas: text, stars (1..5), label (0..2)."""
     df = split.to_pandas() if hasattr(split, "to_pandas") else pd.DataFrame(split)
     tcol = _pick(df.columns, TEXT_CANDIDATES, "texto")
     lcol = _pick(df.columns, LABEL_CANDIDATES, "etiqueta/estrellas")
@@ -58,7 +56,6 @@ def sample_per_star(df: pd.DataFrame, n_per_star: int, seed: int = config.SEED) 
 
 
 def build_splits(ds) -> dict:
-    """Devuelve {'train','val','test'} como DataFrames normalizados y submuestreados."""
     keys = set(ds.keys())
     val_key = "validation" if "validation" in keys else ("dev" if "dev" in keys else None)
     train = to_dataframe(ds["train"])
@@ -94,14 +91,12 @@ def tokenize_texts(texts, tokenizer, chunk: int = 5000) -> dict:
 
 
 def compute_class_weights(y: np.ndarray) -> dict:
-    """w_k = m / (K * m_k)  (equivale a sklearn 'balanced')."""
     m, K = len(y), config.NUM_CLASSES
     counts = np.bincount(y, minlength=K)
     return {int(k): float(m / (K * counts[k])) for k in range(K)}
 
 
 def build_and_cache_arrays() -> dict:
-    """Pasos 3-6: carga -> 3 clases -> submuestreo -> tokeniza -> guarda npz + pesos + reporte."""
     config.ensure_dirs()
     ds, used = load_raw_dataset()
     splits = build_splits(ds)
@@ -136,7 +131,6 @@ def make_tf_dataset(arrays: dict, batch_size: int = config.BATCH_SIZE, shuffle: 
 
 
 def make_datasets(batch_size: int = config.BATCH_SIZE):
-    """INTERFAZ PÚBLICA: lee los npz de Drive y devuelve los tf.data listos."""
     arrays = {n: dict(np.load(config.DATA_DIR / f"{n}.npz")) for n in ("train", "val", "test")}
     class_weights = {int(k): v for k, v in load_json(config.DATA_DIR / "class_weights.json").items()}
     meta = load_json(config.DATA_DIR / "data_report.json")
