@@ -1,4 +1,3 @@
-"""BLOQUE 1: datos + pipeline tf.data."""
 import numpy as np
 import pandas as pd
 
@@ -9,7 +8,6 @@ TEXT_CANDIDATES = ["review_body", "text", "sentence", "review"]
 LABEL_CANDIDATES = ["stars", "label", "rating"]
 
 
-# ----------------------------------------------------------------------------- carga
 def load_raw_dataset():
     """Prueba cada dataset de config.DATASET_CANDIDATES. Devuelve (DatasetDict, nombre_usado)."""
     from datasets import load_dataset
@@ -53,7 +51,6 @@ def to_dataframe(split) -> pd.DataFrame:
     return out.drop(columns="raw").reset_index(drop=True)
 
 
-# ----------------------------------------------------------------------------- muestreo
 def sample_per_star(df: pd.DataFrame, n_per_star: int, seed: int = config.SEED) -> pd.DataFrame:
     """Muestra n_per_star por estrella (estratificado por 1..5★ => proporciones 40/20/40 por clase)."""
     parts = [g.sample(n=min(n_per_star, len(g)), random_state=seed) for _, g in df.groupby("stars")]
@@ -79,7 +76,6 @@ def build_splits(ds) -> dict:
     }
 
 
-# ----------------------------------------------------------------------------- tokenización
 def get_tokenizer():
     from transformers import AutoTokenizer
     # do_lower_case=False: BETO "cased" distingue mayúsculas; algunas configs del Hub lo omiten.
@@ -104,7 +100,6 @@ def compute_class_weights(y: np.ndarray) -> dict:
     return {int(k): float(m / (K * counts[k])) for k in range(K)}
 
 
-# ----------------------------------------------------------------------------- caché en Drive
 def build_and_cache_arrays() -> dict:
     """Pasos 3-6: carga -> 3 clases -> submuestreo -> tokeniza -> guarda npz + pesos + reporte."""
     config.ensure_dirs()
@@ -130,7 +125,6 @@ def build_and_cache_arrays() -> dict:
     return report
 
 
-# ----------------------------------------------------------------------------- tf.data
 def make_tf_dataset(arrays: dict, batch_size: int = config.BATCH_SIZE, shuffle: bool = False):
     import tensorflow as tf
     feats = {"input_ids": arrays["input_ids"], "attention_mask": arrays["attention_mask"]}
