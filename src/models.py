@@ -1,8 +1,8 @@
 """Modelos del proyecto.
- - build_beto_classifier(): BETO (TFBertModel) + cabeza propia Dropout/BatchNorm  -> Bloque 3 (Kevin)
- - set_encoder_trainable(): congelar / descongelar últimas N capas               -> Bloques 3 y 4
- - compile_fine_tuning()  : AdamW (LR 2e-5, weight_decay 0.01)                       -> Bloque 4 (Luis)
- - build_baseline_mlp()   : MLP denso (Embedding + promedio enmascarado)             -> Bloque 2 (Alondra)
+ - build_beto_classifier(): BETO (TFBertModel) + cabeza propia Dropout/BatchNorm  -> Bloque 3
+ - set_encoder_trainable(): congelar / descongelar últimas N capas                -> Bloques 3 y 4
+ - compile_fine_tuning()  : AdamW (LR 2e-5, weight_decay 0.01)                    -> Bloque 4
+ - build_baseline_mlp()   : MLP denso (Embedding + promedio enmascarado)          -> Bloque 2 
 """
 import os
 os.environ.setdefault("TF_USE_LEGACY_KERAS", "1")   # antes de importar TF
